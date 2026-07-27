@@ -318,7 +318,66 @@ Samsung
 - Each object has its own copy of instance variables.
 
 ---
+# Class Variable (Static Variable)
 
+A **class variable** is a variable defined within the class scope.
+
+- Class variables are declared directly inside the class body.
+- Class variables are also known as **Static Variables**.
+- All the class variables are stored in the **Heap Memory** and can be accessed using the class name and object reference.
+
+---
+
+## Syntax
+
+```python
+class ClassName:
+
+    variable_name = value
+```
+
+---
+
+## Example
+
+```python
+class Mobile:
+
+    # Class Variable / Static Variable
+    company = "Samsung"
+
+    def __init__(self):
+        self.price = 10000
+
+mobile1 = Mobile()
+mobile2 = Mobile()
+
+print(mobile1.company)
+print(mobile2.company)
+
+print(Mobile.company)
+```
+
+**Output**
+
+```text
+Samsung
+Samsung
+Samsung
+```
+
+---
+
+## Key Points
+
+- Class variables are declared inside the class body.
+- Class variables are also called **Static Variables**.
+- A single copy of the class variable is shared by all the objects of the class.
+- Class variables can be accessed using:
+  - Object Reference
+  - Class Name
+
+#
 # Difference between Instance Variable and Class Variable
 
 | Instance Variable | Class Variable |
