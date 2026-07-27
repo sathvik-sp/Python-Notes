@@ -240,3 +240,115 @@ Car()
 
 - Global scope variables can be used anywhere in the program.
 - Local scope variables can be used only within the scope in which they are declared.
+
+#
+# Instance
+
+An **Instance** represents an object in any Object-Oriented Programming Language (OOP).
+
+- The object is derived from a class; hence, it is an **instance of a class**.
+
+---
+
+## Types of Variables
+
+There are two different types of variables:
+
+1. Instance Variable
+2. Class Variable / Static Variable
+
+---
+
+# Instance Variables
+
+An **instance variable** is a variable that gets its life only after the object creation (Instantiation). Such variables are known as **Instance Variables**.
+
+- Instance variables are created using the `self` keyword inside the `__init__()` constructor (default constructor).
+- `self` is a keyword which represents ref of an object
+- we declare and assign the values for the instance variable using self keyword
+- The `__init__(self)` constructor is responsible for initialization and instantiation of an object.
+
+> **Note:** 
+> - `__init__` is invoked after object creation.
+> - Initialization -> Assigning the value 
+> - Instantiation -> Object creation
+
+---
+
+## Syntax
+
+```python
+class ClassName:
+
+    def __init__(self):
+        self.variable_name = value
+```
+
+---
+
+## Example
+
+```python
+class Mobile:
+
+    def __init__(self):
+        self.price = 10000
+        self.brand = "Samsung"
+
+mobile = Mobile()
+
+print(mobile.price)
+print(mobile.brand)
+```
+
+**Output**
+
+```text
+10000
+Samsung
+```
+
+---
+
+## Key Points
+
+- Instance variables are created only after object creation.
+- Instance variables are declared using the `self` keyword.
+- The `__init__()` constructor is used for initialization.
+- Each object has its own copy of instance variables.
+
+---
+
+# Difference between Instance Variable and Class Variable
+
+| Instance Variable | Class Variable |
+|-------------------|----------------|
+| Created after object creation | Created within the class scope |
+| Declared using `self` | Declared directly inside the class |
+| Each object has its own copy | Shared by all objects of the class |
+| Created inside `__init__()` | Created inside the class body |
+
+---
+
+## Example
+
+```python
+class Mobile:
+
+    # Class Variable
+    company = "Samsung"
+
+    def __init__(self):
+        # Instance Variable
+        self.price = 10000
+
+mobile1 = Mobile()
+mobile2 = Mobile()
+
+
+print(mobile1.company) //Samsung
+print(mobile1.price) //10000
+
+print(mobile2.company) //Samsung
+print(mobile2.price) //10000
+```
